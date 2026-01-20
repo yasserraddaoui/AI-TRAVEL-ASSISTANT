@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Aircraft Tree View -->
+    <record id="aircraft_tree_view" model="ir.ui.view">
+        <field name="name">aircraft.aircraft.tree</field>
+        <field name="model">aircraft.aircraft</field>
+        <field name="arch" type="xml">
+            <tree string="Aircraft">
+                <field name="name"/>
+                <field name="registration"/>
+                <field name="manufacturer"/>
+                <field name="aircraft_type"/>
+                <field name="status"/>
+                <field name="passenger_capacity"/>
+                <field name="total_flights"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Aircraft Form View -->
+    <record id="aircraft_form_view" model="ir.ui.view">
+        <field name="name">aircraft.aircraft.form</field>
+        <field name="model">aircraft.aircraft</field>
+        <field name="arch" type="xml">
+            <form string="Aircraft">
+                <header>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Aircraft Model"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Basic Information">
+                            <field name="registration"/>
+                            <field name="manufacturer"/>
+                            <field name="aircraft_type"/>
+                            <field name="first_flight"/>
+                        </group>
+                        <group string="Statistics">
+                            <field name="total_flights"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Technical Specifications">
+                            <group>
+                                <group string="Performance">
+                                    <field name="max_speed"/>
+                                    <field name="cruise_speed"/>
+                                    <field name="range_km"/>
+                                    <field name="max_altitude"/>
+                                </group>
+                                <group string="Dimensions">
+                                    <field name="length"/>
+                                    <field name="wingspan"/>
+                                    <field name="height"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Capacity">
+                                    <field name="passenger_capacity"/>
+                                    <field name="cargo_capacity"/>
+                                    <field name="fuel_capacity"/>
+                                </group>
+                                <group string="Propulsion">
+                                    <field name="engine_count"/>
+                                    <field name="engine_type"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Flight Schedules">
+                            <field name="flight_schedule_ids">
+                                <tree string="Scheduled Flights">
+                                    <field name="name"/>
+                                    <field name="departure_airport"/>
+                                    <field name="arrival_airport"/>
+                                    <field name="departure_datetime"/>
+                                    <field name="status"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Aircraft Search View -->
+    <record id="aircraft_search_view" model="ir.ui.view">
+        <field name="name">aircraft.aircraft.search</field>
+        <field name="model">aircraft.aircraft</field>
+        <field name="arch" type="xml">
+            <search string="Search Aircraft">
+                <field name="name"/>
+                <field name="registration"/>
+                <field name="manufacturer"/>
+                <filter string="Active" name="active" domain="[('status', '=', 'active')]"/>
+                <filter string="Commercial" name="commercial" domain="[('aircraft_type', '=', 'commercial')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Manufacturer" name="group_manufacturer" context="{'group_by': 'manufacturer'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'aircraft_type'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Aircraft Action -->
+    <record id="aircraft_action" model="ir.actions.act_window">
+        <field name="name">Aircraft</field>
+        <field name="res_model">aircraft.aircraft</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first aircraft!
+            </p>
+            <p>
+                Add aircraft to your fleet with complete specifications and track their flight schedules.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Route Tree View -->
+    <record id="route_tree_view" model="ir.ui.view">
+        <field name="name">aircraft.route.tree</field>
+        <field name="model">aircraft.route</field>
+        <field name="arch" type="xml">
+            <tree string="Flight Routes">
+                <field name="route_code"/>
+                <field name="name"/>
+                <field name="departure_city"/>
+                <field name="arrival_city"/>
+                <field name="distance_km"/>
+                <field name="estimated_duration"/>
+                <field name="total_scheduled_flights"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Route Form View -->
+    <record id="route_form_view" model="ir.ui.view">
+        <field name="name">aircraft.route.form</field>
+        <field name="model">aircraft.route</field>
+        <field name="arch" type="xml">
+            <form string="Flight Route">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Route Name"/>
+                        </h1>
+                        <h2>
+                            <field name="route_code" placeholder="Route Code"/>
+                        </h2>
+                    </div>
+                    
+                    <group>
+                        <group string="Departure">
+                            <field name="departure_airport"/>
+                            <field name="departure_city"/>
+                            <field name="departure_country"/>
+                            <field name="departure_iata"/>
+                            <field name="departure_icao"/>
+                            <field name="timezone_departure"/>
+                        </group>
+                        <group string="Arrival">
+                            <field name="arrival_airport"/>
+                            <field name="arrival_city"/>
+                            <field name="arrival_country"/>
+                            <field name="arrival_iata"/>
+                            <field name="arrival_icao"/>
+                            <field name="timezone_arrival"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Route Details">
+                            <field name="distance_km"/>
+                            <field name="estimated_duration"/>
+                            <field name="total_scheduled_flights"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Scheduled Flights">
+                            <field name="flight_schedule_ids">
+                                <tree string="Flights">
+                                    <field name="name"/>
+                                    <field name="aircraft_name"/>
+                                    <field name="departure_datetime"/>
+                                    <field name="arrival_datetime"/>
+                                    <field name="status"/>
+                                    <field name="passengers_booked"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Route Action -->
+    <record id="route_action" model="ir.actions.act_window">
+        <field name="name">Flight Routes</field>
+        <field name="res_model">aircraft.route</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_aircraft_aircraft,aircraft.aircraft,model_aircraft_aircraft,base.group_user,1,1,1,1
+access_aircraft_route,aircraft.route,model_aircraft_route,base.group_user,1,1,1,1
+access_flight_schedule,flight.schedule,model_flight_schedule,base.group_user,1,1,1,1

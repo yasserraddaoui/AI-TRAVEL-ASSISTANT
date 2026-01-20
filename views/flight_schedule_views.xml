@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Flight Schedule Tree View -->
+    <record id="flight_schedule_tree_view" model="ir.ui.view">
+        <field name="name">flight.schedule.tree</field>
+        <field name="model">flight.schedule</field>
+        <field name="arch" type="xml">
+            <tree string="Flight Schedules" decoration-success="status == 'arrived'" 
+                  decoration-warning="status == 'delayed'" decoration-danger="status == 'cancelled'">
+                <field name="name"/>
+                <field name="aircraft_name"/>
+                <field name="departure_airport"/>
+                <field name="arrival_airport"/>
+                <field name="departure_datetime"/>
+                <field name="arrival_datetime"/>
+                <field name="status"/>
+                <field name="passengers_booked"/>
+                <field name="delay_minutes"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Flight Schedule Form View -->
+    <record id="flight_schedule_form_view" model="ir.ui.view">
+        <field name="name">flight.schedule.form</field>
+        <field name="model">flight.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Flight Schedule">
+                <header>
+                    <field name="status" widget="statusbar" 
+                           statusbar_visible="scheduled,boarding,departed,in_flight,arrived"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Flight Number"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Flight Details">
+                            <field name="aircraft_id"/>
+                            <field name="route_id"/>
+                            <field name="flight_duration" widget="float_time"/>
+                        </group>
+                        <group string="Status">
+                            <field name="status"/>
+                            <field name="delay_minutes"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Schedule">
+                            <field name="departure_datetime"/>
+                            <field name="arrival_datetime"/>
+                        </group>
+                        <group string="Capacity">
+                            <field name="passengers_booked"/>
+                            <field name="cargo_weight"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Route Information" readonly="1">
+                        <group>
+                            <field name="departure_airport"/>
+                            <field name="arrival_airport"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Flight Schedule Calendar View -->
+    <record id="flight_schedule_calendar_view" model="ir.ui.view">
+        <field name="name">flight.schedule.calendar</field>
+        <field name="model">flight.schedule</field>
+        <field name="arch" type="xml">
+            <calendar string="Flight Schedule" date_start="departure_datetime" 
+                     date_stop="arrival_datetime" color="status">
+                <field name="name"/>
+                <field name="aircraft_name"/>
+                <field name="departure_airport"/>
+                <field name="arrival_airport"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Flight Schedule Action -->
+    <record id="flight_schedule_action" model="ir.actions.act_window">
+        <field name="name">Flight Schedules</field>
+        <field name="res_model">flight.schedule</field>
+        <field name="view_mode">tree,form,calendar</field>
+    </record>
+</odoo>

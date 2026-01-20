@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Demo Aircraft -->
+        <record id="aircraft_boeing_747" model="aircraft.aircraft">
+            <field name="name">Boeing 747-8F</field>
+            <field name="registration">N747BA</field>
+            <field name="manufacturer">Boeing</field>
+            <field name="aircraft_type">commercial</field>
+            <field name="max_speed">988</field>
+            <field name="cruise_speed">917</field>
+            <field name="range_km">14815</field>
+            <field name="max_altitude">43000</field>
+            <field name="length">76.3</field>
+            <field name="wingspan">68.4</field>
+            <field name="height">19.4</field>
+            <field name="passenger_capacity">467</field>
+            <field name="cargo_capacity">140000</field>
+            <field name="fuel_capacity">238610</field>
+            <field name="engine_count">4</field>
+            <field name="engine_type">turbofan</field>
+            <field name="first_flight">1969-02-09</field>
+            <field name="status">active</field>
+        </record>
+
+        <record id="aircraft_airbus_a380" model="aircraft.aircraft">
+            <field name="name">Airbus A380</field>
+            <field name="registration">F-WWDD</field>
+            <field name="manufacturer">Airbus</field>
+            <field name="aircraft_type">commercial</field>
+            <field name="max_speed">1020</field>
+            <field name="cruise_speed">903</field>
+            <field name="range_km">15200</field>
+            <field name="max_altitude">43000</field>
+            <field name="length">72.7</field>
+            <field name="wingspan">79.8</field>
+            <field name="height">24.1</field>
+            <field name="passenger_capacity">853</field>
+            <field name="cargo_capacity">150000</field>
+            <field name="fuel_capacity">320000</field>
+            <field name="engine_count">4</field>
+            <field name="engine_type">turbofan</field>
+            <field name="first_flight">2005-04-27</field>
+            <field name="status">active</field>
+        </record>
+
+        <record id="aircraft_f16" model="aircraft.aircraft">
+            <field name="name">F-16 Fighting Falcon</field>
+            <field name="registration">86-0271</field>
+            <field name="manufacturer">General Dynamics</field>
+            <field name="aircraft_type">military</field>
+            <field name="max_speed">2124</field>
+            <field name="cruise_speed">980</field>
+            <field name="range_km">4220</field>
+            <field name="max_altitude">50000</field>
+            <field name="length">15.06</field>
+            <field name="wingspan">9.96</field>
+            <field name="height">5.09</field>
+            <field name="passenger_capacity">1</field>
+            <field name="engine_count">1</field>
+            <field name="engine_type">turbofan</field>
+            <field name="first_flight">1974-02-02</field>
+            <field name="status">active</field>
+        </record>
+
+        <!-- Demo Routes -->
+        <record id="route_lax_jfk" model="aircraft.route">
+            <field name="route_code">LAX-JFK</field>
+            <field name="name">Los Angeles to New York</field>
+            <field name="departure_airport">Los Angeles International Airport</field>
+            <field name="departure_city">Los Angeles</field>
+            <field name="departure_country">USA</field>
+            <field name="departure_iata">LAX</field>
+            <field name="departure_icao">KLAX</field>
+            <field name="arrival_airport">John F. Kennedy International Airport</field>
+            <field name="arrival_city">New York</field>
+            <field name="arrival_country">USA</field>
+            <field name="arrival_iata">JFK</field>
+            <field name="arrival_icao">KJFK</field>
+            <field name="distance_km">3983</field>
+            <field name="estimated_duration">5.5</field>
+            <field name="timezone_departure">America/Los_Angeles</field>
+            <field name="timezone_arrival">America/New_York</field>
+        </record>
+
+        <record id="route_cdg_lhr" model="aircraft.route">
+            <field name="route_code">CDG-LHR</field>
+            <field name="name">Paris to London</field>
+            <field name="departure_airport">Charles de Gaulle Airport</field>
+            <field name="departure_city">Paris</field>
+            <field name="departure_country">France</field>
+            <field name="departure_iata">CDG</field>
+            <field name="departure_icao">LFPG</field>
+            <field name="arrival_airport">London Heathrow Airport</field>
+            <field name="arrival_city">London</field>
+            <field name="arrival_country">United Kingdom</field>
+            <field name="arrival_iata">LHR</field>
+            <field name="arrival_icao">EGLL</field>
+            <field name="distance_km">344</field>
+            <field name="estimated_duration">1.2</field>
+            <field name="timezone_departure">Europe/Paris</field>
+            <field name="timezone_arrival">Europe/London</field>
+        </record>
+
+        <record id="route_dxb_sin" model="aircraft.route">
+            <field name="route_code">DXB-SIN</field>
+            <field name="name">Dubai to Singapore</field>
+            <field name="departure_airport">Dubai International Airport</field>
+            <field name="departure_city">Dubai</field>
+            <field name="departure_country">UAE</field>
+            <field name="departure_iata">DXB</field>
+            <field name="departure_icao">OMDB</field>
+            <field name="arrival_airport">Singapore Changi Airport</field>
+            <field name="arrival_city">Singapore</field>
+            <field name="arrival_country">Singapore</field>
+            <field name="arrival_iata">SIN</field>
+            <field name="arrival_icao">WSSS</field>
+            <field name="distance_km">5927</field>
+            <field name="estimated_duration">7.5</field>
+            <field name="timezone_departure">Asia/Dubai</field>
+            <field name="timezone_arrival">Asia/Singapore</field>
+        </record>
+
+        <!-- Demo Flight Schedules -->
+        <record id="flight_ba001" model="flight.schedule">
+            <field name="name">BA001</field>
+            <field name="aircraft_id" ref="aircraft_boeing_747"/>
+            <field name="route_id" ref="route_lax_jfk"/>
+            <field name="departure_datetime">2025-08-19 10:00:00</field>
+            <field name="arrival_datetime">2025-08-19 18:30:00</field>
+            <field name="status">scheduled</field>
+            <field name="passengers_booked">423</field>
+            <field name="cargo_weight">12000</field>
+        </record>
+
+        <record id="flight_af007" model="flight.schedule">
+            <field name="name">AF007</field>
+            <field name="aircraft_id" ref="aircraft_airbus_a380"/>
+            <field name="route_id" ref="route_cdg_lhr"/>
+            <field name="departure_datetime">2025-08-19 14:15:00</field>
+            <field name="arrival_datetime">2025-08-19 15:30:00</field>
+            <field name="status">boarding</field>
+            <field name="passengers_booked">687</field>
+            <field name="cargo_weight">8500</field>
+        </record>
+
+        <record id="flight_ek235" model="flight.schedule">
+            <field name="name">EK235</field>
+            <field name="aircraft_id" ref="aircraft_airbus_a380"/>
+            <field name="route_id" ref="route_dxb_sin"/>
+            <field name="departure_datetime">2025-08-19 23:45:00</field>
+            <field name="arrival_datetime">2025-08-20 07:15:00</field>
+            <field name="status">scheduled</field>
+            <field name="passengers_booked">756</field>
+            <field name="cargo_weight">15000</field>
+        </record>
+
+    </data>
+</odoo>

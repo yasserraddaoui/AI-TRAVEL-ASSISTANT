@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="aircraft_main_menu" name="Aircraft Management"/>
+    
+    <!-- Aircraft Menu -->
+    <menuitem id="aircraft_menu" name="Aircraft" parent="aircraft_main_menu" sequence="10"/>
+    <menuitem id="aircraft_aircraft_menu" name="Aircraft Fleet" parent="aircraft_menu" 
+              action="aircraft_action" sequence="10"/>
+    
+    <!-- Routes Menu -->
+    <menuitem id="routes_menu" name="Routes" parent="aircraft_main_menu" sequence="20"/>
+    <menuitem id="aircraft_routes_menu" name="Flight Routes" parent="routes_menu" 
+              action="route_action" sequence="10"/>
+    
+    <!-- Schedules Menu -->
+    <menuitem id="schedules_menu" name="Schedules" parent="aircraft_main_menu" sequence="30"/>
+    <menuitem id="flight_schedules_menu" name="Flight Schedules" parent="schedules_menu" 
+              action="flight_schedule_action" sequence="10"/>
+</odoo>
